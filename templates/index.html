@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aging research · PubMed</title>
+<main>
+  <h1>Search PubMed</h1>
+  {% if signed_in %}
+  <form action="/search" method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Search terms <input name="term" required maxlength="300"></label>
+    <button>Search</button>
+  </form>
+  <p>Search terms are sent to NCBI. Use public information only.</p>
+  {% if ids is defined %}
+  <ol>
+    {% for id in ids %}
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/{{ id }}/">PMID {{ id }}</a></li>
+    {% else %}
+    <li>No matches found.</li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  <form action="/logout" method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button>Sign out</button>
+  </form>
+  {% else %}
+  <a href="/login">Sign in to search</a>
+  {% endif %}
+</main>
+</html>
